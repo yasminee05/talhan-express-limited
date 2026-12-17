@@ -4,7 +4,7 @@ export default function Home() {
       <header className="border-b border-slate-200">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-6 py-5">
           <a href="/" className="text-xl font-bold">
-            Trucking Co.
+            Talhan Express Limited
           </a>
 
           <nav className="flex flex-wrap gap-6 text-sm font-medium">
@@ -47,7 +47,7 @@ export default function Home() {
       </main>
 
       <footer className="border-t px-6 py-6 text-center text-sm text-slate-500">
-        Trucking Co.
+        Talhan Express Limited
       </footer>
     </div>
   );
