@@ -13,15 +13,39 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Talhan Express Limited",
-  description: "Freight transportation and logistics.",
+  title: "Talhan Express Limited | Freight & Logistics",
+
+  description:
+    "Talhan Express Limited provides freight transportation and logistics solutions for businesses. Explore our fleet, services and request a freight quote.",
+
+  applicationName: "Talhan Express Limited",
+
+  openGraph: {
+    title: "Talhan Express Limited | Freight & Logistics",
+
+    description:
+      "Freight transportation and logistics. We deliver results.",
+
+    siteName: "Talhan Express Limited",
+
+    type: "website",
+  },
+
+  twitter: {
+    card: "summary_large_image",
+
+    title: "Talhan Express Limited",
+
+    description:
+      "Freight transportation and logistics. We deliver results.",
+  },
 };
 
 export default function RootLayout({
   children,
-}: {
+}: Readonly<{
   children: React.ReactNode;
-}) {
+}>) {
   return (
     <html
       lang="en"
