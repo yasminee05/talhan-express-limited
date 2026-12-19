@@ -3,142 +3,281 @@
 import { useState, type FormEvent } from "react";
 
 export default function QuoteForm() {
-  const [preview, setPreview] = useState<
-    [string, string][] | null
-  >(null);
+  const [loading, setLoading] = useState(false);
+  const [quoteId, setQuoteId] = useState("");
+  const [error, setError] = useState("");
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    const formData = new FormData(event.currentTarget);
+    if (loading) return;
 
-    const details = Array.from(formData.entries()).map(
-      ([key, value]): [string, string] => [key, String(value)]
-    );
+    const form = event.currentTarget;
+    const formData = new FormData(form);
 
-    setPreview(details);
+    setLoading(true);
+    setError("");
+    setQuoteId("");
+
+    const quote = {
+      fullName: String(formData.get("fullName") ?? ""),
+      companyName: String(formData.get("companyName") ?? ""),
+      email: String(formData.get("email") ?? ""),
+      phone: String(formData.get("phone") ?? ""),
+      pickup: String(formData.get("pickup") ?? ""),
+      destination: String(formData.get("destination") ?? ""),
+      freightDetails: String(formData.get("freightDetails") ?? ""),
+    };
+
+    try {
+
+      const response = await fetch("/api/quotes", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(quote),
+      });
+
+      const result = await response.json().catch(() => null);
+
+      if (!response.ok || !result?.success || !result?.quoteId) {
+        throw new Error(
+          result?.message || "Unable to submit your quote request."
+        );
+      }
+
+      form.reset();
+      setQuoteId(result.quoteId);
+
+    } catch (error) {
+
+      setError(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again."
+      );
+
+    } finally {
+
+      setLoading(false);
+
+    }
   }
 
   const fields = [
-    { name: "Full Name", type: "text", placeholder: "Your full name", required: true },
-    { name: "Company Name", type: "text", placeholder: "Company name", required: false },
-    { name: "Email Address", type: "email", placeholder: "Your email address", required: true },
-    { name: "Phone Number", type: "tel", placeholder: "Your phone number", required: false },
-    { name: "Pickup Location", type: "text", placeholder: "City, state", required: true },
-    { name: "Delivery Destination", type: "text", placeholder: "City, state", required: true },
+    {
+      name: "fullName",
+      label: "Full Name",
+      type: "text",
+      placeholder: "Your full name",
+      required: true,
+      autoComplete: "name",
+    },
+    {
+      name: "companyName",
+      label: "Company Name",
+      type: "text",
+      placeholder: "Company name",
+      required: false,
+      autoComplete: "organization",
+    },
+    {
+      name: "email",
+      label: "Email Address",
+      type: "email",
+      placeholder: "Your email address",
+      required: true,
+      autoComplete: "email",
+    },
+    {
+      name: "phone",
+      label: "Phone Number",
+      type: "tel",
+      placeholder: "Your phone number",
+      required: false,
+      autoComplete: "tel",
+    },
+    {
+      name: "pickup",
+      label: "Pickup Location",
+      type: "text",
+      placeholder: "City, state or province",
+      required: true,
+      autoComplete: "off",
+    },
+    {
+      name: "destination",
+      label: "Delivery Destination",
+      type: "text",
+      placeholder: "City, state or province",
+      required: true,
+      autoComplete: "off",
+    },
   ];
 
   return (
-    <div className="border border-neutral-200 bg-white p-6 shadow-sm md:p-10">
+    <div className="border border-white/10 bg-[#131417] p-6 text-white shadow-2xl md:p-10">
 
-      <h3 className="text-3xl font-bold tracking-tight">
+      {/* FORM HEADER */}
+      <h3 className="text-3xl font-light tracking-tight">
         Request a Quote
       </h3>
 
-      <p className="mt-3 text-neutral-600">
+      <p className="mt-3 text-sm text-neutral-400">
         Tell us about your shipment.
       </p>
 
+      <div className="mt-6 h-px w-full bg-white/10" />
+
+      {/* QUOTE FORM */}
       <form
         onSubmit={handleSubmit}
-        onChange={() => setPreview(null)}
-        className="mt-8 space-y-6"
+        onReset={() => {
+          setQuoteId("");
+          setError("");
+        }}
+        aria-busy={loading}
+        className="mt-8"
       >
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <fieldset disabled={loading} className="space-y-6">
 
-          {fields.map((field) => (
+          <div className="grid gap-6 md:grid-cols-2">
 
-            <label
-              key={field.name}
-              className="block text-sm font-semibold"
+            {fields.map((field) => (
+
+              <label
+                key={field.name}
+                className="block text-sm font-medium text-neutral-200"
+              >
+
+                {field.label}
+
+                {field.required && (
+                  <span className="text-red-500"> *</span>
+                )}
+
+                <input
+                  name={field.name}
+                  type={field.type}
+                  placeholder={field.placeholder}
+                  required={field.required}
+                  autoComplete={field.autoComplete}
+                  maxLength={150}
+                  className="mt-3 w-full border border-white/15 bg-[#1c1d21] px-4 py-3.5 text-sm font-normal text-white outline-none placeholder:text-neutral-500 focus:border-red-600 focus:bg-[#1c1d21]!"
+                />
+
+              </label>
+
+            ))}
+
+          </div>
+
+          {/* FREIGHT DETAILS */}
+          <label className="block text-sm font-medium text-neutral-200">
+
+            Freight Details
+            <span className="text-red-500"> *</span>
+
+            <textarea
+              name="freightDetails"
+              rows={5}
+              required
+              maxLength={2000}
+              placeholder="Cargo type, approximate weight, shipment dates and other requirements..."
+              className="mt-3 w-full resize-y border border-white/15 bg-[#1c1d21] px-4 py-3.5 text-sm font-normal text-white outline-none placeholder:text-neutral-500 focus:border-red-600 focus:bg-[#1c1d21]!"
+            />
+
+          </label>
+
+          {/* FORM BUTTONS */}
+          <div className="flex flex-col gap-3 sm:flex-row">
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="flex-1 cursor-pointer bg-red-700 px-6 py-4 text-sm font-semibold text-white transition-colors hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-50"
             >
+              {loading
+                ? "Submitting..."
+                : "Submit Test Request"}
+            </button>
 
-              {field.name}
-              {field.required && (
-                <span className="text-red-700"> *</span>
-              )}
+            <button
+              type="reset"
+              disabled={loading}
+              className="cursor-pointer border border-white/20 px-6 py-4 text-sm text-neutral-300 transition-colors hover:bg-white/10 disabled:opacity-50"
+            >
+              Clear
+            </button>
 
-              <input
-                name={field.name}
-                type={field.type}
-                placeholder={field.placeholder}
-                required={field.required}
-                maxLength={150}
-                className="mt-2 w-full border border-neutral-300 bg-neutral-50 px-4 py-3 font-normal outline-none transition-colors focus:border-red-700"
-              />
+          </div>
 
-            </label>
+        </fieldset>
 
-          ))}
-
-        </div>
-
-        <label className="block text-sm font-semibold">
-
-          Freight Details
-          <span className="text-red-700"> *</span>
-
-          <textarea
-            name="Freight Details"
-            rows={5}
-            required
-            maxLength={2000}
-            placeholder="Cargo type, approximate weight and shipment requirements..."
-            className="mt-2 w-full resize-y border border-neutral-300 bg-neutral-50 px-4 py-3 font-normal outline-none focus:border-red-700"
-          />
-
-        </label>
-
-        <button
-          type="submit"
-          className="w-full cursor-pointer bg-red-700 px-8 py-4 text-sm font-bold text-white transition-colors hover:bg-red-800"
-        >
-          Preview Quote Request
-        </button>
-
-        <p className="text-center text-xs text-neutral-500">
-          Preview mode. Information is not sent or stored.
+        <p className="mt-6 text-center text-xs leading-relaxed text-neutral-500">
+          Development mode. Use sample information only.
+          Requests are stored locally and no email is sent.
         </p>
 
       </form>
 
-      {preview && (
+      {/* SUCCESS MESSAGE */}
+      {quoteId && (
 
         <div
           role="status"
-          className="mt-8 border-l-4 border-red-700 bg-neutral-100 p-6"
+          className="mt-8 border border-green-500/30 bg-green-500/5 p-6"
         >
 
-          <h4 className="text-lg font-bold">
-            Your Request Preview
-          </h4>
+          <div className="flex items-center gap-3">
 
-          <div className="mt-4 space-y-3">
+            <span className="text-xl text-green-400">
+              ✓
+            </span>
 
-            {preview
-              .filter(([, value]) => value.trim())
-              .map(([name, value]) => (
-
-                <div key={name}>
-
-                  <p className="text-xs font-semibold text-neutral-500">
-                    {name}
-                  </p>
-
-                  <p className="whitespace-pre-wrap break-words text-sm">
-                    {value}
-                  </p>
-
-                </div>
-
-              ))}
+            <h4 className="text-lg font-semibold text-green-400">
+              Quote Request Saved
+            </h4>
 
           </div>
 
-          <p className="mt-6 text-sm font-semibold text-red-700">
-            This request has not been submitted.
-            Email delivery is not configured yet.
+          <p className="mt-3 text-sm leading-relaxed text-neutral-300">
+            Your test request has been recorded successfully
+            in the database.
+          </p>
+
+          <p className="mt-5 text-xs uppercase tracking-wider text-neutral-400">
+            Request Reference
+          </p>
+
+          <p className="mt-2 break-all font-mono text-sm text-neutral-200">
+            {quoteId}
+          </p>
+
+          <p className="mt-4 text-xs text-neutral-400">
+            Status: New
+          </p>
+
+        </div>
+
+      )}
+
+      {/* ERROR MESSAGE */}
+      {error && (
+
+        <div
+          role="alert"
+          className="mt-8 border border-red-500/30 bg-red-500/5 p-6"
+        >
+
+          <h4 className="font-semibold text-red-400">
+            Submission Failed
+          </h4>
+
+          <p className="mt-3 text-sm text-neutral-300">
+            {error}
           </p>
 
         </div>

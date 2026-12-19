@@ -1,11 +1,17 @@
 "use client";
 
+/*
+  Design adapted from Landed by HTML5 UP
+  https://html5up.net/landed
+  Creative Commons Attribution 3.0 license
+*/
+
 import Image from "next/image";
 import { useRef, useState } from "react";
 import QuoteForm from "./QuoteForm";
 
 const navigation = [
-  { name: "Home", href: "/" },
+  { name: "Home", href: "#home" },
   { name: "About Us", href: "#about" },
   { name: "Services", href: "#services" },
   { name: "Our Fleet", href: "#fleet" },
@@ -16,28 +22,25 @@ const fleetPhotos = [
   {
     src: "/images/truck-front.png",
     alt: "Talhan Express truck front view",
-    position: "object-bottom",
   },
   {
     src: "/images/truck-side.png",
     alt: "Talhan Express truck side view",
-    position: "object-bottom",
   },
   {
     src: "/images/trailers.png",
     alt: "Talhan Express trailers",
-    position: "object-center",
   },
   {
     src: "/images/fleet.png",
     alt: "Talhan Express fleet",
-    position: "object-bottom",
   },
 ];
 
 export default function Home() {
-  const [selectedPhoto, setSelectedPhoto] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [selectedPhoto, setSelectedPhoto] = useState(0);
+
   const galleryRef = useRef<HTMLDialogElement>(null);
 
   function openGallery(index: number) {
@@ -63,34 +66,41 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-white text-neutral-950">
+    <div className="min-h-screen bg-[#12151b] text-white">
 
-      {/* RESPONSIVE NAVIGATION */}
-      <header className="sticky top-0 z-50 border-b border-neutral-200 bg-white">
+      {/* NAVIGATION */}
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#12151b]/95 backdrop-blur-xl">
 
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-5 px-6 py-4">
 
-          <a href="/" onClick={() => setMenuOpen(false)}>
+          <a
+            href="#home"
+            onClick={() => setMenuOpen(false)}
+            className="flex items-center gap-4"
+          >
 
             <Image
-              src="/images/logo.png"
+              src="/images/logo-dark.png"
               alt="Talhan Express Limited"
               width={132}
               height={105}
-              className="h-14 w-auto object-contain lg:h-16"
+              className="h-14 w-auto object-contain"
             />
+
+            <span className="hidden text-sm font-semibold uppercase tracking-widest xl:block">
+              Talhan Express
+            </span>
 
           </a>
 
-          {/* DESKTOP NAVIGATION */}
-          <nav className="hidden items-center gap-7 text-sm font-semibold lg:flex">
+          <nav className="hidden items-center gap-8 text-sm text-neutral-300 lg:flex">
 
             {navigation.map((item) => (
 
               <a
                 key={item.name}
                 href={item.href}
-                className="transition-colors hover:text-red-700"
+                className="transition-colors hover:text-white"
               >
                 {item.name}
               </a>
@@ -101,7 +111,7 @@ export default function Home() {
 
           <a
             href="#contact"
-            className="hidden bg-red-700 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-red-800 lg:block"
+            className="hidden bg-red-700 px-6 py-3 text-sm font-semibold hover:bg-red-800 lg:block"
           >
             Request a Quote
           </a>
@@ -113,23 +123,23 @@ export default function Home() {
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             onClick={() => setMenuOpen(!menuOpen)}
-            className="flex h-11 w-11 cursor-pointer flex-col items-center justify-center gap-[5px] border border-neutral-200 lg:hidden"
+            className="flex h-11 w-11 cursor-pointer flex-col items-center justify-center gap-[5px] border border-white/20 lg:hidden"
           >
 
             <span
-              className={`h-0.5 w-6 bg-black transition-transform duration-300 ${
+              className={`h-0.5 w-6 bg-white transition-transform ${
                 menuOpen ? "translate-y-[7px] rotate-45" : ""
               }`}
             />
 
             <span
-              className={`h-0.5 w-6 bg-black transition-opacity duration-300 ${
+              className={`h-0.5 w-6 bg-white transition-opacity ${
                 menuOpen ? "opacity-0" : "opacity-100"
               }`}
             />
 
             <span
-              className={`h-0.5 w-6 bg-black transition-transform duration-300 ${
+              className={`h-0.5 w-6 bg-white transition-transform ${
                 menuOpen ? "-translate-y-[7px] -rotate-45" : ""
               }`}
             />
@@ -142,7 +152,7 @@ export default function Home() {
         <nav
           id="mobile-navigation"
           hidden={!menuOpen}
-          className="border-t border-neutral-200 bg-white px-5 pb-5 lg:hidden"
+          className="border-t border-white/10 px-6 pb-6 lg:hidden"
         >
 
           {navigation.map((item) => (
@@ -151,7 +161,7 @@ export default function Home() {
               key={item.name}
               href={item.href}
               onClick={() => setMenuOpen(false)}
-              className="block border-b border-neutral-100 py-4 text-sm font-semibold hover:text-red-700"
+              className="block border-b border-white/10 py-4 text-sm text-neutral-200 hover:text-red-400"
             >
               {item.name}
             </a>
@@ -161,7 +171,7 @@ export default function Home() {
           <a
             href="#contact"
             onClick={() => setMenuOpen(false)}
-            className="mt-5 block bg-red-700 px-6 py-4 text-center text-sm font-bold text-white hover:bg-red-800"
+            className="mt-5 block bg-red-700 px-6 py-4 text-center text-sm font-semibold"
           >
             Request a Quote
           </a>
@@ -172,8 +182,11 @@ export default function Home() {
 
       <main>
 
-        {/* HERO */}
-        <section className="relative flex min-h-[500px] items-center overflow-hidden bg-neutral-950 text-white md:min-h-[600px]">
+        {/* HOMEPAGE HERO */}
+        <section
+          id="home"
+          className="relative flex min-h-[calc(100svh-88px)] scroll-mt-24 items-center overflow-hidden"
+        >
 
           <Image
             src="/images/fleet.png"
@@ -181,210 +194,250 @@ export default function Home() {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[center_75%]"
+            className="object-cover object-center"
           />
 
-          <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/65 to-black/45 lg:via-black/40 lg:to-transparent" />
+          <div className="absolute inset-0 bg-[#10131a]/85" />
 
-          <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-14 sm:px-6 md:py-20">
+          <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 px-6 py-20 lg:grid-cols-[1.2fr_1fr]">
 
-            <div className="mb-6 h-1 w-14 bg-red-600" />
+            <div className="text-center lg:text-right">
 
-            <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-red-400 sm:text-sm">
-              Talhan Express Limited
-            </p>
+              <p className="mb-5 text-xs font-semibold uppercase tracking-[0.3em] text-red-400 md:text-sm">
+                Talhan Express Limited
+              </p>
 
-            <h1 className="max-w-4xl text-4xl font-bold uppercase leading-[1.1] tracking-tight sm:text-6xl lg:text-7xl">
-              We Deliver
-              <span className="block">Results.</span>
-            </h1>
+              <h1 className="text-5xl font-light uppercase leading-tight tracking-tight sm:text-6xl lg:text-7xl">
+                We Deliver
+                <span className="block font-semibold">
+                  Results.
+                </span>
+              </h1>
 
-            <p className="mt-6 max-w-lg text-base leading-relaxed text-neutral-100 md:text-lg">
-              Freight transportation and logistics.
-              Moving your business forward.
-            </p>
+              <p className="mt-6 text-base leading-relaxed text-neutral-300 md:text-xl">
+                Freight transportation and logistics.
+                <span className="block">
+                  Moving your business forward.
+                </span>
+              </p>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap md:gap-4">
+              <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row lg:justify-end">
 
-              <a
-                href="#contact"
-                className="bg-red-700 px-8 py-4 text-center text-sm font-bold text-white transition-colors hover:bg-red-800"
-              >
-                Request a Quote
-              </a>
+                <a
+                  href="#contact"
+                  className="bg-red-700 px-7 py-4 text-sm font-semibold hover:bg-red-800"
+                >
+                  Request a Quote
+                </a>
 
-              <a
-                href="#fleet"
-                className="border border-white/70 px-8 py-4 text-center text-sm font-bold text-white transition-colors hover:bg-white hover:text-black"
-              >
-                Explore Our Fleet
-              </a>
+                <a
+                  href="#fleet"
+                  className="border border-white/30 px-7 py-4 text-sm font-semibold transition-colors hover:bg-white hover:text-black"
+                >
+                  Explore Our Fleet
+                </a>
+
+              </div>
 
             </div>
 
-          </div>
-        </section>
-
-        {/* ABOUT US */}
-        <section
-          id="about"
-          className="scroll-mt-24 bg-white px-5 py-14 sm:px-6 md:py-24 lg:scroll-mt-28"
-        >
-
-          <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-2 lg:gap-12">
-
-            <div className="order-2 relative h-80 overflow-hidden bg-neutral-100 lg:order-1 lg:h-[450px]">
+            {/* CIRCULAR FEATURE PHOTO */}
+            <div className="relative mx-auto h-56 w-56 overflow-hidden rounded-full border-4 border-white/15 shadow-2xl sm:h-72 sm:w-72 lg:h-96 lg:w-96">
 
               <Image
                 src="/images/truck-front.png"
                 alt="Talhan Express commercial truck"
                 fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-contain"
+                sizes="384px"
+                className="object-cover object-center"
               />
 
             </div>
 
-            <div className="order-1 lg:order-2">
+          </div>
 
-              <div className="mb-5 h-1 w-12 bg-red-700" />
+          <a
+            href="#about"
+            aria-label="Scroll to About Us"
+            className="absolute bottom-5 left-1/2 z-20 -translate-x-1/2 px-4 py-2 text-3xl text-white/60 transition-colors hover:text-white"
+          >
+            ↓
+          </a>
 
-              <p className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-red-700">
-                About Us
-              </p>
+        </section>
 
-              <h2 className="text-3xl font-bold leading-tight tracking-tight md:text-5xl">
-                Your Freight.
-                <span className="block">
-                  Our Commitment.
-                </span>
-              </h2>
+        {/* ABOUT US */}
+        <section
+          id="about"
+          className="relative scroll-mt-24 overflow-hidden lg:flex lg:min-h-[680px] lg:flex-col lg:justify-end"
+        >
 
-              <p className="mt-6 text-base leading-relaxed text-neutral-600 md:text-lg">
+          <div className="relative h-80 lg:absolute lg:inset-0 lg:h-full">
+
+            <Image
+              src="/images/fleet.png"
+              alt="Talhan Express fleet overview"
+              fill
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+
+          </div>
+
+          <div className="relative z-10 border-t-4 border-red-700 bg-[#171b24]/95 px-6 py-14 backdrop-blur-md md:py-20">
+
+            <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-3 lg:gap-12">
+
+              <div>
+
+                <p className="mb-4 text-sm uppercase tracking-[0.25em] text-red-400">
+                  About Us
+                </p>
+
+                <h2 className="text-4xl font-light leading-tight md:text-5xl">
+                  Your Freight.
+                  <span className="block font-semibold">
+                    Our Commitment.
+                  </span>
+                </h2>
+
+              </div>
+
+              <p className="leading-relaxed text-neutral-300">
                 Talhan Express Limited is a freight transportation
                 and logistics company focused on meeting the
                 transportation needs of businesses.
               </p>
 
-              <p className="mt-5 leading-relaxed text-neutral-600">
+              <p className="leading-relaxed text-neutral-300">
                 Our approach centers on communication,
                 transportation planning and understanding each
                 customer's shipment requirements.
               </p>
 
-              <a
-                href="#services"
-                className="mt-8 inline-block bg-red-700 px-7 py-4 text-sm font-bold text-white hover:bg-red-800"
-              >
-                Explore Our Services
-              </a>
-
             </div>
+
           </div>
+
         </section>
 
-        {/* OUR SERVICES */}
+        {/* FREIGHT TRANSPORTATION */}
         <section
           id="services"
-          className="scroll-mt-24 bg-neutral-100 px-5 py-14 sm:px-6 md:py-24 lg:scroll-mt-28"
+          className="relative scroll-mt-24 overflow-hidden lg:flex lg:min-h-[650px] lg:justify-end"
         >
 
-          <div className="mx-auto max-w-7xl">
+          <div className="relative h-80 lg:absolute lg:inset-0 lg:h-full">
 
-            <div className="mb-5 h-1 w-12 bg-red-700" />
+            <Image
+              src="/images/truck-side.png"
+              alt="Talhan Express freight truck"
+              fill
+              sizes="100vw"
+              className="object-cover object-[center_70%]"
+            />
 
-            <h2 className="text-3xl font-bold tracking-tight md:text-5xl">
+          </div>
+
+          <div className="relative z-10 flex flex-col justify-center border-t-4 border-red-700 bg-[#171b24]/95 px-8 py-16 backdrop-blur-md lg:w-[42%] lg:border-l-4 lg:border-t-0 lg:px-14">
+
+            <p className="mb-5 text-xs uppercase tracking-[0.25em] text-red-400">
               Our Services
-            </h2>
-
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-neutral-600 md:text-lg">
-              Freight transportation and logistics solutions
-              designed around your business needs.
             </p>
 
-            <div className="mt-8 grid gap-6 md:mt-12 md:grid-cols-2 md:gap-8">
+            <h2 className="text-4xl font-light leading-tight md:text-5xl">
+              Freight
+              <span className="block font-semibold">
+                Transportation
+              </span>
+            </h2>
 
-              {[
-                {
-                  title: "Freight Transportation",
-                  image: "/images/truck-side.png",
-                  position: "object-bottom",
-                  description:
-                    "Commercial freight transportation for businesses. Discuss your cargo, destination and shipping requirements with our team.",
-                },
-                {
-                  title: "Logistics & Coordination",
-                  image: "/images/trailers.png",
-                  position: "object-center",
-                  description:
-                    "Transportation planning and freight coordination to help organize your shipments from origin to destination.",
-                },
-              ].map((service) => (
+            <div className="my-7 h-0.5 w-16 bg-red-600" />
 
-                <article
-                  key={service.title}
-                  className="group overflow-hidden border border-neutral-200 bg-white transition-all duration-300 hover:border-red-700 hover:shadow-xl"
-                >
+            <p className="text-lg leading-relaxed text-neutral-300">
+              Commercial freight transportation for businesses.
+              Discuss your cargo, destination and shipping
+              requirements with our team.
+            </p>
 
-                  <div className="relative h-56 overflow-hidden md:h-72">
+            <a
+              href="#contact"
+              className="mt-8 self-start border border-white/30 px-7 py-4 text-sm font-semibold transition-colors hover:bg-white hover:text-black"
+            >
+              Discuss Your Shipment
+            </a>
 
-                    <Image
-                      src={service.image}
-                      alt={service.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className={`object-cover ${service.position} transition-transform duration-700 group-hover:scale-105`}
-                    />
-
-                  </div>
-
-                  <div className="border-t-4 border-red-700 p-6 md:p-8">
-
-                    <h3 className="text-xl font-bold tracking-tight md:text-2xl">
-                      {service.title}
-                    </h3>
-
-                    <p className="mt-4 leading-relaxed text-neutral-600">
-                      {service.description}
-                    </p>
-
-                    <a
-                      href="#contact"
-                      className="mt-6 inline-block text-sm font-bold text-red-700 hover:text-red-900"
-                    >
-                      Discuss Your Shipment →
-                    </a>
-
-                  </div>
-
-                </article>
-
-              ))}
-
-            </div>
           </div>
+
+        </section>
+
+        {/* LOGISTICS */}
+        <section className="relative overflow-hidden lg:flex lg:min-h-[650px] lg:justify-start">
+
+          <div className="relative h-80 lg:absolute lg:inset-0 lg:h-full">
+
+            <Image
+              src="/images/trailers.png"
+              alt="Freight trailers"
+              fill
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+
+          </div>
+
+          <div className="relative z-10 flex flex-col justify-center border-t-4 border-red-700 bg-[#171b24]/95 px-8 py-16 backdrop-blur-md lg:w-[42%] lg:border-r-4 lg:border-t-0 lg:px-14">
+
+            <h2 className="text-4xl font-light leading-tight md:text-5xl">
+              Logistics &
+              <span className="block font-semibold">
+                Coordination
+              </span>
+            </h2>
+
+            <div className="my-7 h-0.5 w-16 bg-red-600" />
+
+            <p className="text-lg leading-relaxed text-neutral-300">
+              Transportation planning and freight coordination
+              to help organize your shipments from origin
+              to destination.
+            </p>
+
+            <a
+              href="#contact"
+              className="mt-8 self-start border border-white/30 px-7 py-4 text-sm font-semibold transition-colors hover:bg-white hover:text-black"
+            >
+              Request a Quote
+            </a>
+
+          </div>
+
         </section>
 
         {/* OUR FLEET */}
         <section
           id="fleet"
-          className="scroll-mt-24 bg-white px-5 py-14 sm:px-6 md:py-24 lg:scroll-mt-28"
+          className="scroll-mt-24 bg-[#12151b] px-6 py-20 md:py-28"
         >
 
           <div className="mx-auto max-w-7xl">
 
-            <div className="mb-5 h-1 w-12 bg-red-700" />
+            <div className="text-center">
 
-            <h2 className="text-3xl font-bold tracking-tight md:text-5xl">
-              Our Fleet
-            </h2>
+              <h2 className="text-4xl font-light tracking-tight md:text-5xl">
+                Our Fleet
+              </h2>
 
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-neutral-600 md:text-lg">
-              Explore the trucks and trailers behind
-              Talhan Express Limited.
-            </p>
+              <p className="mx-auto mt-5 max-w-2xl text-lg text-neutral-400">
+                Explore the trucks and trailers behind
+                Talhan Express Limited.
+              </p>
 
-            <div className="mt-8 grid grid-cols-2 gap-3 md:mt-10 md:gap-6 lg:grid-cols-4">
+              <div className="mx-auto mt-8 h-0.5 w-28 bg-red-600" />
+
+            </div>
+
+            <div className="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
 
               {fleetPhotos.map((photo, index) => (
 
@@ -392,8 +445,8 @@ export default function Home() {
                   type="button"
                   key={photo.src}
                   onClick={() => openGallery(index)}
-                  className="group relative h-48 cursor-zoom-in overflow-hidden bg-neutral-200 text-left focus-visible:outline-2 focus-visible:outline-red-700 sm:h-64 lg:h-72"
                   aria-label={`View ${photo.alt}`}
+                  className="group relative h-52 cursor-zoom-in overflow-hidden border border-white/10 bg-[#1b1f29] sm:h-72"
                 >
 
                   <Image
@@ -401,12 +454,12 @@ export default function Home() {
                     alt={photo.alt}
                     fill
                     sizes="(max-width: 1024px) 50vw, 25vw"
-                    className={`object-cover ${photo.position} transition-transform duration-700 group-hover:scale-110`}
+                    className="object-cover object-[center_70%] transition-transform duration-700 group-hover:scale-110"
                   />
 
-                  <div className="absolute inset-0 bg-black/0 transition-colors group-hover:bg-black/30" />
+                  <div className="absolute inset-0 bg-black/10 transition-colors group-hover:bg-black/30" />
 
-                  <span className="absolute bottom-2 right-2 bg-black/70 px-2 py-2 text-xs font-semibold text-white md:bottom-4 md:right-4">
+                  <span className="absolute bottom-3 right-3 border border-white/20 bg-black/70 px-3 py-2 text-xs">
                     View Photo +
                   </span>
 
@@ -417,13 +470,14 @@ export default function Home() {
             </div>
 
           </div>
+
         </section>
 
-        {/* PHOTO GALLERY */}
+        {/* INTERACTIVE PHOTO GALLERY */}
         <dialog
           ref={galleryRef}
           aria-label="Fleet photo gallery"
-          className="fixed inset-0 m-auto max-h-[92vh] w-[94vw] max-w-6xl overflow-auto bg-neutral-950 p-0 text-white backdrop:bg-black/85"
+          className="fixed inset-0 m-auto max-h-[92vh] w-[94vw] max-w-6xl overflow-auto border border-white/10 bg-[#171b24] p-0 text-white backdrop:bg-black/90"
           onClick={(event) => {
             if (event.target === event.currentTarget) {
               closeGallery();
@@ -431,9 +485,9 @@ export default function Home() {
           }}
         >
 
-          <div className="flex items-center justify-between gap-4 p-4">
+          <div className="flex items-center justify-between gap-4 p-5">
 
-            <p className="text-sm font-semibold">
+            <p className="text-sm">
               {fleetPhotos[selectedPhoto].alt}
             </p>
 
@@ -448,7 +502,7 @@ export default function Home() {
 
           </div>
 
-          <div className="relative h-[55vh] w-full md:h-[60vh]">
+          <div className="relative h-[60vh]">
 
             <Image
               src={fleetPhotos[selectedPhoto].src}
@@ -460,12 +514,12 @@ export default function Home() {
 
           </div>
 
-          <div className="flex items-center justify-between gap-2 p-4">
+          <div className="flex items-center justify-between gap-3 p-5">
 
             <button
               type="button"
               onClick={previousPhoto}
-              className="cursor-pointer border border-neutral-600 px-3 py-3 text-sm font-semibold hover:bg-red-700"
+              className="cursor-pointer border border-white/20 px-3 py-3 text-sm hover:bg-red-700"
             >
               ← Previous
             </button>
@@ -477,7 +531,7 @@ export default function Home() {
             <button
               type="button"
               onClick={nextPhoto}
-              className="cursor-pointer border border-neutral-600 px-3 py-3 text-sm font-semibold hover:bg-red-700"
+              className="cursor-pointer border border-white/20 px-3 py-3 text-sm hover:bg-red-700"
             >
               Next →
             </button>
@@ -489,42 +543,50 @@ export default function Home() {
         {/* CONTACT AND QUOTE REQUEST */}
         <section
           id="contact"
-          className="scroll-mt-24 bg-neutral-100 px-5 py-14 sm:px-6 md:py-24 lg:scroll-mt-28"
+          className="scroll-mt-24 border-t-4 border-red-700 bg-[#1b1f29] px-6 py-20 md:py-28"
         >
 
-          <div className="mx-auto grid max-w-7xl items-start gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-12">
+          <div className="mx-auto grid max-w-7xl items-start gap-12 lg:grid-cols-[1fr_1.4fr]">
 
             <div>
 
-              <div className="mb-5 h-1 w-12 bg-red-700" />
-
-              <h2 className="text-3xl font-bold tracking-tight md:text-5xl">
-                Let's Get Moving.
-              </h2>
-
-              <p className="mt-6 max-w-md text-base leading-relaxed text-neutral-600 md:text-lg">
-                Get in touch with Talhan Express Limited
-                to discuss your freight and transportation needs.
+              <p className="mb-5 text-sm uppercase tracking-[0.25em] text-red-400">
+                Get in Touch
               </p>
 
-              <div className="mt-8 border-l-4 border-red-700 bg-white p-6">
+              <h2 className="text-4xl font-light leading-tight md:text-5xl">
+                Let's Get
+                <span className="block font-semibold">
+                  Moving.
+                </span>
+              </h2>
 
-                <h3 className="text-lg font-bold">
+              <p className="mt-6 text-lg leading-relaxed text-neutral-300">
+                Discuss your freight and transportation
+                needs with Talhan Express Limited.
+              </p>
+
+              <div className="mt-10 border-l-4 border-red-700 bg-white/5 p-6">
+
+                <h3 className="font-semibold">
                   Preparing Your Request
                 </h3>
 
-                <ul className="mt-5 space-y-4 text-sm text-neutral-600">
+                <ul className="mt-5 space-y-4 text-sm text-neutral-300">
 
                   {[
                     "Pickup and delivery locations",
                     "Cargo description and estimated weight",
                     "Preferred shipment dates",
-                    "Any special transportation requirements",
+                    "Special transportation requirements",
                   ].map((item) => (
 
-                    <li key={item} className="flex items-start gap-3">
-                      <span className="font-bold text-red-700">✓</span>
+                    <li key={item} className="flex gap-3">
+
+                      <span className="text-red-400">✓</span>
+
                       {item}
+
                     </li>
 
                   ))}
@@ -535,23 +597,28 @@ export default function Home() {
 
             </div>
 
-            <QuoteForm />
+            <div className="text-neutral-950">
+
+              <QuoteForm />
+
+            </div>
 
           </div>
+
         </section>
 
       </main>
 
       {/* FOOTER */}
-      <footer className="bg-neutral-950 px-5 py-10 text-white sm:px-6">
+      <footer className="border-t border-white/10 bg-[#101218] px-6 py-12">
 
         <div className="mx-auto max-w-7xl">
 
-          <div className="flex flex-col gap-8 md:flex-row md:flex-wrap md:justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-8">
 
             <div>
 
-              <h3 className="text-xl font-bold">
+              <h3 className="text-lg font-semibold tracking-wide">
                 Talhan Express Limited
               </h3>
 
@@ -561,7 +628,7 @@ export default function Home() {
 
             </div>
 
-            <nav className="flex flex-wrap items-center gap-5 text-sm text-neutral-400">
+            <nav className="flex flex-wrap gap-6 text-sm text-neutral-400">
 
               {navigation.slice(1).map((item) => (
 
@@ -579,19 +646,37 @@ export default function Home() {
 
           </div>
 
-          <div className="mt-8 flex flex-wrap justify-between gap-5 border-t border-neutral-800 pt-6 text-xs text-neutral-500 md:text-sm">
+          <div className="mt-10 flex flex-wrap justify-between gap-4 border-t border-white/10 pt-6 text-xs text-neutral-500">
 
             <p>
               © 2026 Talhan Express Limited. All rights reserved.
             </p>
 
-            <a href="#" className="hover:text-white">
-              Back to top ↑
-            </a>
+            <p>
+              Design adapted from{" "}
+              <a
+                href="https://html5up.net/landed"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-white"
+              >
+                Landed by HTML5 UP
+              </a>
+              {" · "}
+              <a
+                href="https://creativecommons.org/licenses/by/3.0/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-white"
+              >
+                CC BY 3.0
+              </a>
+            </p>
 
           </div>
 
         </div>
+
       </footer>
 
     </div>

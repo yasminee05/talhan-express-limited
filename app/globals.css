@@ -1,16 +1,15 @@
 @import "tailwindcss";
 
-/* GLOBAL COLORS */
+/* GLOBAL THEME */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #101114;
+  --foreground: #f5f5f5;
   --brand-red: #b91c1c;
   --brand-red-dark: #991b1b;
 
   color-scheme: light;
 }
 
-/* TAILWIND THEME */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -18,7 +17,7 @@
   --font-mono: var(--font-geist-mono);
 }
 
-/* GLOBAL TYPOGRAPHY */
+/* TYPOGRAPHY */
 body {
   background: var(--background);
   color: var(--foreground);
@@ -28,37 +27,48 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* TEXT SELECTION */
 ::selection {
   background: var(--brand-red);
   color: white;
 }
 
-/* KEYBOARD ACCESSIBILITY */
+/* ACCESSIBILITY */
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--brand-red);
+  outline: 2px solid #ef4444;
   outline-offset: 4px;
 }
 
-/* DESKTOP NAVIGATION ANIMATIONS */
+/* DARK NAVIGATION */
+header {
+  background: rgba(16, 17, 20, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+}
+
+header img {
+  border-radius: 2px;
+}
+
+/* NAVIGATION HOVER */
 @media (min-width: 1024px) {
   header nav a {
     position: relative;
-    padding-bottom: 4px;
+    padding-bottom: 5px;
   }
 
   header nav a::after {
     content: "";
     position: absolute;
-    bottom: 0;
     left: 0;
+    bottom: 0;
     width: 100%;
     height: 2px;
-    background: var(--brand-red);
+    background: #dc2626;
+
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 250ms ease;
+    transition: transform 300ms ease;
   }
 
   header nav a:hover::after,
@@ -67,7 +77,56 @@ button:focus-visible {
   }
 }
 
-/* BUTTON TRANSITIONS */
+/* HERO BACKGROUND */
+#home > div:nth-child(2) {
+  background: linear-gradient(
+    90deg,
+    rgba(8, 9, 12, 0.88) 0%,
+    rgba(8, 9, 12, 0.73) 55%,
+    rgba(8, 9, 12, 0.60) 100%
+  );
+}
+
+/* CIRCULAR FEATURE IMAGE */
+#home > div.relative > div:last-child {
+  border-color: rgba(255, 255, 255, 0.18);
+
+  box-shadow:
+    0 0 0 8px rgba(255, 255, 255, 0.025),
+    0 24px 70px rgba(0, 0, 0, 0.4);
+
+  transition: box-shadow 500ms ease;
+}
+
+@media (hover: hover) {
+  #home > div.relative > div:last-child:hover {
+    box-shadow:
+      0 0 0 8px rgba(185, 28, 28, 0.1),
+      0 24px 70px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* SPOTLIGHT SECTIONS */
+#about > div:last-child,
+#services > div:last-child,
+#services + section > div:last-child {
+  background: rgba(18, 19, 23, 0.95);
+}
+
+/* DARK SECTION COLORS */
+#fleet {
+  background: #101114;
+}
+
+#contact {
+  background: #191a1e;
+}
+
+footer {
+  background: #0b0c0e;
+}
+
+/* BUTTON EFFECTS */
 a.bg-red-700,
 button.bg-red-700 {
   transition:
@@ -79,11 +138,13 @@ button.bg-red-700 {
   a.bg-red-700:hover,
   button.bg-red-700:hover {
     background-color: var(--brand-red-dark);
-    box-shadow: 0 5px 16px rgba(185, 28, 28, 0.18);
+
+    box-shadow:
+      0 5px 25px rgba(185, 28, 28, 0.22);
   }
 }
 
-/* FORM IMPROVEMENTS */
+/* FORM INPUT EFFECTS */
 input,
 textarea {
   transition:
@@ -95,15 +156,15 @@ textarea {
 input:focus,
 textarea:focus {
   border-color: var(--brand-red);
-  background-color: #ffffff;
+  background-color: white;
   box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.08);
 }
 
-/* ENTRANCE ANIMATIONS */
+/* ANIMATION KEYFRAMES */
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(20px);
   }
 
   to {
@@ -112,15 +173,37 @@ textarea:focus {
   }
 }
 
-@keyframes section-reveal {
+@keyframes photo-entrance {
   from {
-    opacity: 0.4;
-    transform: translateY(12px);
+    opacity: 0;
+    transform: scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes reveal-content {
+  from {
+    opacity: 0.45;
+    transform: translateY(18px);
   }
 
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes cinematic-parallax {
+  from {
+    transform: scale(1.10) translateY(-2%);
+  }
+
+  to {
+    transform: scale(1.10) translateY(2%);
   }
 }
 
@@ -134,42 +217,91 @@ textarea:focus {
   }
 }
 
-/* MOTION EFFECTS */
+/* CINEMATIC MOTION */
 @media (prefers-reduced-motion: no-preference) {
 
   html {
     scroll-behavior: smooth;
   }
 
-  main > section:first-child h1 {
-    animation: fade-up 700ms ease both;
+  #home h1 {
+    animation: fade-up 900ms ease both;
     animation-delay: 100ms;
   }
 
-  main > section:first-child p {
-    animation: fade-up 700ms ease both;
-    animation-delay: 200ms;
+  #home p {
+    animation: fade-up 900ms ease both;
+    animation-delay: 250ms;
   }
 
-  main > section:first-child a {
-    animation: fade-up 700ms ease both;
-    animation-delay: 300ms;
+  #home a {
+    animation: fade-up 900ms ease both;
+    animation-delay: 400ms;
+  }
+
+  #home > div.relative > div:last-child {
+    animation: photo-entrance 1100ms ease both;
+    animation-delay: 200ms;
   }
 
   dialog[open] {
     animation: gallery-open 250ms ease both;
   }
 
-  /* SCROLL-BASED ANIMATIONS */
+  /* SCROLL-BASED REVEAL EFFECTS */
   @supports (animation-timeline: view()) {
 
-    main > section:not(:first-child) h2 {
-      animation: section-reveal linear both;
+    #about h2,
+    #services h2,
+    #services + section h2,
+    #fleet h2,
+    #contact h2 {
+      animation: reveal-content linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 95%;
     }
 
+    #fleet button {
+      animation: reveal-content linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+
+    /* DESKTOP PARALLAX */
+    @media (min-width: 1024px) {
+
+      #about > div:first-child,
+      #services > div:first-child,
+      #services + section > div:first-child {
+        overflow: hidden;
+      }
+
+      #about > div:first-child img,
+      #services > div:first-child img,
+      #services + section > div:first-child img {
+        animation: cinematic-parallax linear both;
+        animation-timeline: view();
+        animation-range: entry 0% exit 100%;
+        will-change: transform;
+      }
+
+    }
+
   }
+
+}
+
+/* MOBILE OPTIMIZATION */
+@media (max-width: 639px) {
+
+  #home > div:nth-child(2) {
+    background: rgba(8, 9, 12, 0.78);
+  }
+
+  #home h1 {
+    font-size: 2.6rem;
+  }
+
 }
 
 /* REDUCED MOTION ACCESSIBILITY */
@@ -187,18 +319,18 @@ textarea:focus {
 
 /* CUSTOM SCROLLBAR */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f5f5f5;
+  background: #101114;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #a3a3a3;
+  background: #525252;
   border-radius: 8px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #737373;
+  background: #b91c1c;
 }
