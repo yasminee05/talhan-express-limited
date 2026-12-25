@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
+import AdminNavigation from "../AdminNavigation";
 
 type Driver = {
   id: number;
@@ -85,21 +85,36 @@ export default function ManageDrivers() {
   return (
     <main className="min-h-screen bg-neutral-950 text-white">
 
-      <header className="border-b border-neutral-800 px-6 py-5">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-          <img
-            src="/images/logo.png"
-            alt="Talhan Express"
-            className="h-14 bg-white rounded object-contain"
-          />
+      <header className="border-b border-neutral-800 bg-neutral-900">
 
-          <Link
-            href="/admin"
-            className="text-sm text-gray-300 hover:text-white"
-          >
-            Back to Admin Dashboard
-          </Link>
+        <div className="max-w-7xl mx-auto px-6 py-5">
+
+          <div className="flex items-center gap-4">
+
+            <img
+              src="/images/logo.png"
+              alt="Talhan Express"
+              className="h-14 bg-white rounded object-contain"
+            />
+
+            <div>
+              <p className="text-xs uppercase tracking-widest text-red-400">
+                Talhan Express
+              </p>
+
+              <h1 className="mt-1 text-xl font-semibold">
+                Admin Dashboard
+              </h1>
+            </div>
+
+          </div>
+
+          <div className="mt-5 border-t border-neutral-800 pt-4">
+            <AdminNavigation />
+          </div>
+
         </div>
+
       </header>
 
       <section className="max-w-7xl mx-auto p-6">
@@ -136,7 +151,7 @@ export default function ManageDrivers() {
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search drivers..."
           aria-label="Search drivers"
-          className="w-full md:w-96 bg-neutral-900 border border-neutral-700 rounded-lg p-3 mb-6"
+          className="w-full md:w-96 bg-neutral-900! text-white! focus:bg-neutral-900! focus:text-white! caret-white! border border-neutral-700 rounded-lg p-3 mb-6"
         />
 
         {message && (

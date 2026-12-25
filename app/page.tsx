@@ -71,12 +71,12 @@ export default function Home() {
       {/* NAVIGATION */}
       <header className="sticky top-0 z-50 border-b border-white/10 bg-[#12151b]/95 backdrop-blur-xl">
 
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-5 px-6 py-4">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4">
 
           <a
             href="#home"
             onClick={() => setMenuOpen(false)}
-            className="flex items-center gap-4"
+            className="flex shrink-0 items-center gap-4"
           >
 
             <Image
@@ -87,13 +87,13 @@ export default function Home() {
               className="h-14 w-auto object-contain"
             />
 
-            <span className="hidden text-sm font-semibold uppercase tracking-widest xl:block">
+            <span className="hidden text-sm font-semibold uppercase tracking-widest 2xl:block">
               Talhan Express
             </span>
 
           </a>
 
-          <nav className="hidden items-center gap-8 text-sm text-neutral-300 lg:flex">
+          <nav className="hidden items-center gap-6 whitespace-nowrap text-sm text-neutral-300 xl:flex">
 
             {navigation.map((item) => (
 
@@ -109,12 +109,55 @@ export default function Home() {
 
           </nav>
 
-          <a
-            href="#contact"
-            className="hidden bg-red-700 px-6 py-3 text-sm font-semibold hover:bg-red-800 lg:block"
-          >
-            Request a Quote
-          </a>
+          <div className="hidden shrink-0 items-center gap-2 xl:flex">
+            <details
+              className="relative"
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) {
+                  event.currentTarget.open = false;
+                }
+              }}
+              onKeyDown={(event) => {
+                if (event.key === "Escape") {
+                  event.currentTarget.open = false;
+                  event.currentTarget.querySelector("summary")?.focus();
+                }
+              }}
+            >
+              <summary className="flex cursor-pointer list-none items-center gap-2 whitespace-nowrap border border-white/20 px-4 py-3 text-sm font-semibold transition-colors hover:border-red-500 hover:text-red-300 focus-visible:outline-2 focus-visible:outline-red-500 [&::-webkit-details-marker]:hidden">
+                Driver Portal
+                <span aria-hidden="true" className="text-xs">▾</span>
+              </summary>
+              <div className="absolute right-0 top-full z-50 mt-2 min-w-48 border border-white/15 bg-[#1b1f29] p-1 shadow-xl">
+                <a
+                  href="/driver/login"
+                  className="block px-4 py-3 text-sm text-neutral-200 transition-colors hover:bg-white/10 hover:text-white focus-visible:bg-white/10"
+                >
+                  Driver Sign In
+                </a>
+                <a
+                  href="/driver/signup"
+                  className="block px-4 py-3 text-sm text-neutral-200 transition-colors hover:bg-white/10 hover:text-white focus-visible:bg-white/10"
+                >
+                  Driver Sign Up
+                </a>
+              </div>
+            </details>
+
+            <a
+              href="/admin"
+              className="whitespace-nowrap border border-white/20 px-4 py-3 text-sm font-semibold transition-colors hover:border-red-500 hover:text-red-300"
+            >
+              Admin Portal
+            </a>
+
+            <a
+              href="#contact"
+              className="whitespace-nowrap bg-red-700 px-5 py-3 text-sm font-semibold hover:bg-red-800"
+            >
+              Request a Quote
+            </a>
+          </div>
 
           {/* MOBILE MENU BUTTON */}
           <button
@@ -123,7 +166,7 @@ export default function Home() {
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             onClick={() => setMenuOpen(!menuOpen)}
-            className="flex h-11 w-11 cursor-pointer flex-col items-center justify-center gap-[5px] border border-white/20 lg:hidden"
+            className="flex h-11 w-11 cursor-pointer flex-col items-center justify-center gap-[5px] border border-white/20 xl:hidden"
           >
 
             <span
@@ -152,7 +195,7 @@ export default function Home() {
         <nav
           id="mobile-navigation"
           hidden={!menuOpen}
-          className="border-t border-white/10 px-6 pb-6 lg:hidden"
+          className="border-t border-white/10 px-6 pb-6 xl:hidden"
         >
 
           {navigation.map((item) => (
@@ -167,6 +210,35 @@ export default function Home() {
             </a>
 
           ))}
+
+          <div className="mt-5 border-t border-white/10 pt-4">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-neutral-400">
+              Driver Portal
+            </p>
+            <div className="grid grid-cols-2 gap-2">
+              <a
+                href="/driver/login"
+                onClick={() => setMenuOpen(false)}
+                className="border border-white/20 px-3 py-3 text-center text-sm font-semibold hover:border-red-500"
+              >
+                Sign In
+              </a>
+              <a
+                href="/driver/signup"
+                onClick={() => setMenuOpen(false)}
+                className="border border-white/20 px-3 py-3 text-center text-sm font-semibold hover:border-red-500"
+              >
+                Sign Up
+              </a>
+            </div>
+            <a
+              href="/admin"
+              onClick={() => setMenuOpen(false)}
+              className="mt-3 block border border-white/20 px-3 py-3 text-center text-sm font-semibold hover:border-red-500"
+            >
+              Admin Portal
+            </a>
+          </div>
 
           <a
             href="#contact"

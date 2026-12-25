@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import { createHash } from "node:crypto";
 import { getDriverDb } from "../../lib/driver-db";
 import ProfilePhoto from "./ProfilePhoto";
+import AssignedShipments from "./AssignedShipments";
 
 type Driver = {
   id: number;
@@ -170,17 +171,7 @@ async function DriverDashboardContent() {
               Assigned Shipments
             </h2>
 
-            <div className="border border-dashed border-neutral-700 rounded-lg py-12 px-4 text-center">
-
-              <p className="font-medium">
-                Shipment assignments
-              </p>
-
-              <p className="text-gray-400 text-sm mt-2">
-                Shipment details will appear here once dispatch management is connected.
-              </p>
-
-            </div>
+            <AssignedShipments />
 
           </div>
 

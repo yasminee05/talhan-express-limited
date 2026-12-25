@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
+import AdminNavigation from "./AdminNavigation";
 
 type Quote = {
   id: string;
@@ -267,13 +268,6 @@ export default function AdminPage() {
 
           <div className="flex flex-wrap gap-3">
 
-            <a
-              href="/"
-              className="border border-white/15 px-4 py-3 text-sm hover:bg-white/10"
-            >
-              View Website
-            </a>
-
             <button
               onClick={logout}
               disabled={loading || Boolean(updating)}
@@ -284,6 +278,10 @@ export default function AdminPage() {
 
           </div>
 
+        </div>
+
+        <div className="mx-auto mt-5 max-w-[1500px] border-t border-white/10 pt-4">
+          <AdminNavigation />
         </div>
 
       </header>

@@ -483,7 +483,7 @@ export default function AdminShipments() {
 
                 {shipment.notes && (
                   <p className="text-sm text-gray-400 mb-5">
-                    Instructions: {shipment.notes}
+                    : {shipment.notes}
                   </p>
                 )}
 
