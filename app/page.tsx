@@ -112,11 +112,6 @@ export default function Home() {
           <div className="hidden shrink-0 items-center gap-2 xl:flex">
             <details
               className="relative"
-              onBlur={(event) => {
-                if (!event.currentTarget.contains(event.relatedTarget)) {
-                  event.currentTarget.open = false;
-                }
-              }}
               onKeyDown={(event) => {
                 if (event.key === "Escape") {
                   event.currentTarget.open = false;
