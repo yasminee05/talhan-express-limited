@@ -252,140 +252,159 @@ export default function Home() {
         {/* HOMEPAGE HERO */}
         <section
           id="home"
-          className="relative flex min-h-[calc(100svh-88px)] scroll-mt-24 items-center overflow-hidden"
+          className="relative isolate flex scroll-mt-24 items-center overflow-hidden bg-[#12151b]"
+          style={{ minHeight: "max(calc(100svh - 88px), 48vw)" }}
         >
-
           <Image
-            src="/images/fleet.png"
-            alt="Talhan Express truck fleet"
+            src="/images/talhantruckmainpic.png"
+            alt="Talhan Express truck hauling heavy equipment"
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center"
+            className="object-cover object-[center_20%] blur-[0.5px]"
           />
 
-          <div className="absolute inset-0 bg-[#10131a]/85" />
+          {/* Full-bleed photograph with a soft shadow behind the foreground copy. */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 hidden lg:block"
+            style={{
+              background: "linear-gradient(90deg, rgba(11,13,17,0.88) 0%, rgba(11,13,17,0.76) 24%, rgba(11,13,17,0.46) 43%, rgba(11,13,17,0.12) 72%, rgba(11,13,17,0.08) 100%)",
+            }}
+          />
+          <div aria-hidden="true" className="absolute inset-0 bg-black/65 lg:hidden" />
 
-          <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 px-6 py-20 lg:grid-cols-[1.2fr_1fr]">
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-14 sm:px-10 lg:py-20">
+            <div className="max-w-2xl text-center lg:text-left">
 
-            <div className="text-center lg:text-right">
+              <Image
+                src="/images/logo-dark.png"
+                alt="Talhan Express Limited logo"
+                width={196}
+                height={156}
+                className="mx-auto mb-7 h-24 w-auto object-contain mix-blend-screen drop-shadow-lg sm:h-28 lg:mx-0 lg:h-32"
+              />
 
-              <p className="mb-5 text-xs font-semibold uppercase tracking-[0.3em] text-red-400 md:text-sm">
-                Talhan Express Limited
-              </p>
-
-              <h1 className="text-5xl font-light uppercase leading-tight tracking-tight sm:text-6xl lg:text-7xl">
+              <h1 className="text-5xl font-bold uppercase leading-[0.96] tracking-tight text-white drop-shadow-lg sm:text-6xl xl:text-7xl">
                 We Deliver
-                <span className="block font-semibold">
-                  Results.
-                </span>
+                <span className="mt-2 block text-red-500">Results.</span>
               </h1>
 
-              <p className="mt-6 text-base leading-relaxed text-neutral-300 md:text-xl">
-                Freight transportation and logistics.
-                <span className="block">
-                  Moving your business forward.
-                </span>
+              <p className="mx-auto mt-6 max-w-lg text-lg leading-relaxed text-neutral-100 drop-shadow-md md:text-xl lg:mx-0">
+                Asphalt, gravel, sand, and construction material hauling.
               </p>
 
-              <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row lg:justify-end">
-
+              <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
                 <a
                   href="#contact"
-                  className="bg-red-700 px-7 py-4 text-sm font-semibold hover:bg-red-800"
+                  className="bg-red-700 px-7 py-4 text-center text-sm font-semibold text-white shadow-lg transition-colors hover:bg-red-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 >
                   Request a Quote
                 </a>
 
                 <a
                   href="#fleet"
-                  className="border border-white/30 px-7 py-4 text-sm font-semibold transition-colors hover:bg-white hover:text-black"
+                  className="border border-white/60 bg-black/25 px-7 py-4 text-center text-sm font-semibold text-white transition-colors hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 >
                   Explore Our Fleet
                 </a>
-
               </div>
 
             </div>
-
-            {/* CIRCULAR FEATURE PHOTO */}
-            <div className="relative mx-auto h-56 w-56 overflow-hidden rounded-full border-4 border-white/15 shadow-2xl sm:h-72 sm:w-72 lg:h-96 lg:w-96">
-
-              <Image
-                src="/images/truck-front.png"
-                alt="Talhan Express commercial truck"
-                fill
-                sizes="384px"
-                className="object-cover object-center"
-              />
-
-            </div>
-
           </div>
 
           <a
             href="#about"
             aria-label="Scroll to About Us"
-            className="absolute bottom-5 left-1/2 z-20 -translate-x-1/2 px-4 py-2 text-3xl text-white/60 transition-colors hover:text-white"
+            className="absolute bottom-4 left-1/2 z-20 -translate-x-1/2 px-4 py-1 text-2xl text-white transition-colors hover:text-red-400"
           >
             ↓
           </a>
-
         </section>
 
         {/* ABOUT US */}
         <section
           id="about"
-          className="relative scroll-mt-24 overflow-hidden lg:flex lg:min-h-[680px] lg:flex-col lg:justify-end"
+          className="scroll-mt-24 border-t-4 border-red-700 bg-[#171b24] px-6 py-16 md:py-24"
         >
+          <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
 
-          <div className="relative h-80 lg:absolute lg:inset-0 lg:h-full">
+            <div className="relative order-2 lg:order-1">
+              <div className="relative aspect-[4/3] overflow-hidden border border-white/10 lg:aspect-[5/6]">
+                <Image
+                  src="/images/fleet.png"
+                  alt="Talhan Express truck fleet"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover object-center"
+                />
+                <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/75 to-transparent" />
+                <div className="absolute bottom-0 left-0 border-l-4 border-red-600 px-5 py-4">
+                  <p className="text-sm font-semibold uppercase tracking-[0.2em] text-white">
+                    Talhan Express Limited
+                  </p>
+                </div>
+              </div>
+              <div aria-hidden="true" className="absolute -bottom-3 -right-3 h-20 w-20 border-b-4 border-r-4 border-red-700" />
+            </div>
 
-            <Image
-              src="/images/fleet.png"
-              alt="Talhan Express fleet overview"
-              fill
-              sizes="100vw"
-              className="object-cover object-center"
-            />
+            <div className="order-1 lg:order-2">
+              <p className="mb-5 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.25em] text-red-400">
+                <span aria-hidden="true" className="h-0.5 w-10 bg-red-600" />
+                About Us
+              </p>
 
-          </div>
+              <h2 className="text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl xl:text-6xl">
+                Built to Haul.
+                <span className="block text-red-500">Driven to Deliver.</span>
+              </h2>
 
-          <div className="relative z-10 border-t-4 border-red-700 bg-[#171b24]/95 px-6 py-14 backdrop-blur-md md:py-20">
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-neutral-300 md:text-lg">
+                Talhan Express Limited specializes in transporting construction
+                materials. We are committed to dependable hauling and meeting
+                the transportation needs of construction and commercial projects.
+              </p>
 
-            <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-3 lg:gap-12">
+              <div className="mt-8 grid border border-white/15 bg-[#12151b] sm:grid-cols-2">
+                <div className="border-b border-white/15 p-6 sm:border-b-0 sm:border-r">
+                  <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-red-400">
+                    What We Haul
+                  </h3>
+                  <ul className="space-y-3 text-base font-medium text-white">
+                    {["Asphalt", "Gravel", "Sand"].map((material) => (
+                      <li key={material} className="flex items-center gap-3">
+                        <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-red-500" />
+                        {material}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-              <div>
-
-                <p className="mb-4 text-sm uppercase tracking-[0.25em] text-red-400">
-                  About Us
-                </p>
-
-                <h2 className="text-4xl font-light leading-tight md:text-5xl">
-                  Your Freight.
-                  <span className="block font-semibold">
-                    Our Commitment.
-                  </span>
-                </h2>
-
+                <div className="p-6">
+                  <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-red-400">
+                    Our Equipment
+                  </h3>
+                  <ul className="space-y-3 text-base font-medium text-white">
+                    {["Tri-axle trucks", "End dumps", "Live-bottom trailers"].map((equipment) => (
+                      <li key={equipment} className="flex items-center gap-3">
+                        <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-red-500" />
+                        {equipment}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
 
-              <p className="leading-relaxed text-neutral-300">
-                Talhan Express Limited is a freight transportation
-                and logistics company focused on meeting the
-                transportation needs of businesses.
-              </p>
-
-              <p className="leading-relaxed text-neutral-300">
-                Our approach centers on communication,
-                transportation planning and understanding each
-                customer's shipment requirements.
-              </p>
-
+              <a
+                href="#contact"
+                className="mt-8 inline-flex items-center justify-center gap-4 bg-red-700 px-7 py-4 text-sm font-semibold transition-colors hover:bg-red-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-500"
+              >
+                Request a Quote
+                <span aria-hidden="true">→</span>
+              </a>
             </div>
 
           </div>
-
         </section>
 
         {/* FREIGHT TRANSPORTATION */}
