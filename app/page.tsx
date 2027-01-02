@@ -327,16 +327,16 @@ export default function Home() {
           id="about"
           className="scroll-mt-24 border-t-4 border-red-700 bg-[#171b24] px-6 py-16 md:py-24"
         >
-          <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+          <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
 
             <div className="relative order-2 lg:order-1">
-              <div className="relative aspect-[4/3] overflow-hidden border border-white/10 lg:aspect-[5/6]">
+              <div className="relative aspect-[4/3] overflow-hidden border border-white/10 lg:aspect-[16/10]">
                 <Image
                   src="/images/fleet.png"
                   alt="Talhan Express truck fleet"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-center"
+                  className="object-cover object-[center_75%]"
                 />
                 <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/75 to-transparent" />
                 <div className="absolute bottom-0 left-0 border-l-4 border-red-600 px-5 py-4">
@@ -410,28 +410,28 @@ export default function Home() {
         {/* FREIGHT TRANSPORTATION */}
         <section
           id="services"
-          className="relative scroll-mt-24 overflow-hidden lg:flex lg:min-h-[650px] lg:justify-end"
+          className="relative scroll-mt-24 overflow-hidden bg-[#12151b] lg:grid lg:grid-cols-[58%_42%]"
         >
 
-          <div className="relative h-80 lg:absolute lg:inset-0 lg:h-full">
+          <div className="relative aspect-[16/10] w-full self-center overflow-hidden bg-[#12151b]">
 
             <Image
               src="/images/truck-side.png"
               alt="Talhan Express freight truck"
               fill
-              sizes="100vw"
-              className="object-cover object-[center_70%]"
+              sizes="(max-width: 1023px) 100vw, 58vw"
+              className="object-contain object-center"
             />
 
           </div>
 
-          <div className="relative z-10 flex flex-col justify-center border-t-4 border-red-700 bg-[#171b24]/95 px-8 py-16 backdrop-blur-md lg:w-[42%] lg:border-l-4 lg:border-t-0 lg:px-14">
+          <div className="relative flex min-w-0 flex-col justify-center border-t-4 border-red-700 bg-[#171b24] px-8 py-12 lg:border-l-4 lg:border-t-0 lg:px-8 xl:px-14">
 
             <p className="mb-5 text-xs uppercase tracking-[0.25em] text-red-400">
               Our Services
             </p>
 
-            <h2 className="text-4xl font-light leading-tight md:text-5xl">
+            <h2 className="text-4xl font-light leading-tight md:text-5xl lg:text-4xl xl:text-5xl">
               Freight
               <span className="block font-semibold">
                 Transportation
@@ -458,23 +458,23 @@ export default function Home() {
         </section>
 
         {/* LOGISTICS */}
-        <section className="relative overflow-hidden lg:flex lg:min-h-[650px] lg:justify-start">
+        <section className="relative overflow-hidden bg-[#12151b] lg:grid lg:grid-cols-[42%_58%]">
 
-          <div className="relative h-80 lg:absolute lg:inset-0 lg:h-full">
+          <div className="relative aspect-[16/10] w-full self-center overflow-hidden bg-[#12151b] lg:order-2">
 
             <Image
               src="/images/trailers.png"
               alt="Freight trailers"
               fill
-              sizes="100vw"
-              className="object-cover object-center"
+              sizes="(max-width: 1023px) 100vw, 58vw"
+              className="object-contain object-center"
             />
 
           </div>
 
-          <div className="relative z-10 flex flex-col justify-center border-t-4 border-red-700 bg-[#171b24]/95 px-8 py-16 backdrop-blur-md lg:w-[42%] lg:border-r-4 lg:border-t-0 lg:px-14">
+          <div className="relative flex min-w-0 flex-col justify-center border-t-4 border-red-700 bg-[#171b24] px-8 py-12 lg:order-1 lg:border-r-4 lg:border-t-0 lg:px-8 xl:px-14">
 
-            <h2 className="text-4xl font-light leading-tight md:text-5xl">
+            <h2 className="text-4xl font-light leading-tight md:text-5xl lg:text-4xl xl:text-5xl">
               Logistics &
               <span className="block font-semibold">
                 Coordination
